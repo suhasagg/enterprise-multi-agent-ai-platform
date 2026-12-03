@@ -2276,3 +2276,83 @@ The essential architecture can be reduced to six rules:
 ```
 
 That is the difference between an impressive multi-agent demo and an enterprise AI platform that can survive an architecture review.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Foundry-hosted enterprise multi-agent control plane.** Reuse documented specialist orchestration, task state, enterprise action plane and governance. Add Microsoft provider adapters and explicit hosted runtime contracts without claiming all architecture sections are already implemented.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Enterprise task decomposition
+
+![enterprise-multi-agent-ai-platform: Enterprise task decomposition](docs/graphics/microsoft-azure/01-enterprise-task-decomposition.svg)
+
+**Concept and step-by-step workflow:** Translate goal into typed tasks, schedule independent specialists with narrow contracts, join required results before synthesis and track missing evidence.
+
+**Diagram reading guide:** Business goal → Typed plan; Typed plan → Research specialist; Typed plan → Operations specialist; Research specialist → Evidence join; Operations specialist → Evidence join. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Map documented orchestrator to supported Foundry custom hosting and Agent Framework/LangGraph adapter; preserve task state as application authority.
+
+**Expected outputs, failure handling and validation:** Test unknown capability and failed branch; no unsupported complete result.
+
+### 02. Capability federation
+
+![enterprise-multi-agent-ai-platform: Capability federation](docs/graphics/microsoft-azure/02-capability-federation.svg)
+
+**Concept and step-by-step workflow:** Select compatible registered provider for task; validate identity, schema and effects before call, then normalize evidence. Routes are alternatives unless plan requires multiple.
+
+**Diagram reading guide:** Orchestrator → Foundry Toolbox; Orchestrator → Work IQ MCP; Orchestrator → Enterprise REST; Foundry Toolbox → Policy-checked output; Work IQ MCP → Policy-checked output; Enterprise REST → Policy-checked output. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse enterprise action gateway contract; register approved Microsoft capabilities separately with per-provider credentials and version.
+
+**Expected outputs, failure handling and validation:** Unapproved endpoint and wrong scope denied; no provider token in prompt.
+
+### 03. Enterprise knowledge access
+
+![enterprise-multi-agent-ai-platform: Enterprise knowledge access](docs/graphics/microsoft-azure/03-enterprise-knowledge-access.svg)
+
+**Concept and step-by-step workflow:** Resolve allowed resource scope, retrieve permitted evidence, deduplicate and validate citations. Retrieved documents cannot authorize actions.
+
+**Diagram reading guide:** Employee context → Trusted tenant filter; Trusted tenant filter → Enterprise search; Enterprise search → Evidence assembly; Evidence assembly → Cited synthesis. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add Azure AI Search/SharePoint knowledge adapters behind documented RAG boundary; enforce ACL both retrieval and context assembly.
+
+**Expected outputs, failure handling and validation:** Test revoked access and fabricated citations; abstain on missing evidence.
+
+### 04. Approval and durable workflow
+
+![enterprise-multi-agent-ai-platform: Approval and durable workflow](docs/graphics/microsoft-azure/04-approval-and-durable-workflow.svg)
+
+**Concept and step-by-step workflow:** Persist exact action and current version, wait for reviewer, revalidate permission, then dispatch once and reconcile status. Store result independently of model response.
+
+**Diagram reading guide:** Action proposal → Canonical digest; Canonical digest → Human decision; Human decision → Checkpoint resume; Checkpoint resume → Effect status. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse documented durable state and approval architecture; implement provider-specific Graph/Dataverse effects only after tests.
+
+**Expected outputs, failure handling and validation:** No stale or duplicate effect; test restart and uncertain timeout.
+
+### 05. Azure deployment isolation
+
+![enterprise-multi-agent-ai-platform: Azure deployment isolation](docs/graphics/microsoft-azure/05-azure-deployment-isolation.svg)
+
+**Concept and step-by-step workflow:** Separate API and worker execution from durable state; scope credentials by tenant and capability, correlate audit and metrics without exposing private context.
+
+**Diagram reading guide:** Stateless agent API → Task workers; Stateless agent API → Durable state; Task workers → Credential broker; Durable state → Audit and metrics; Credential broker → Audit and metrics. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Evaluate AKS/Container Apps and managed data services through existing deployment seams; configure identity and networking separately.
+
+**Expected outputs, failure handling and validation:** Test dependency outage and worker restart; no cloud HA claim.
+
+### 06. Enterprise task evaluation
+
+![enterprise-multi-agent-ai-platform: Enterprise task evaluation](docs/graphics/microsoft-azure/06-enterprise-task-evaluation.svg)
+
+**Concept and step-by-step workflow:** Evaluate task outcomes, source support, approvals and actual effects separately using scripted specialist/provider fixtures.
+
+**Diagram reading guide:** Golden goals → Task completion; Golden goals → Evidence grounding; Golden goals → Effect safety; Task completion → Release decision; Evidence grounding → Release decision; Effect safety → Release decision. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend documented testing architecture with mock Foundry, Work IQ and Graph resources and versioned run manifests.
+
+**Expected outputs, failure handling and validation:** No official Microsoft runtime equivalence; identify scaffold gaps before deployment.
+
+References: [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview).
